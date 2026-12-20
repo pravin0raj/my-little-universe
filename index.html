@@ -52,6 +52,11 @@
 .music-cover-title{position:absolute;left:15px;right:15px;bottom:13px;text-align:center;font:11px/1.3 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffe9dc;text-shadow:0 2px 9px #160b1c;overflow-wrap:anywhere}
 .music-cover-spark{position:absolute;color:#ffe6c9;text-shadow:0 0 12px #ffe1bd;font-size:19px}
 .music-cover-spark.one{left:23px;top:19px}.music-cover-spark.two{right:24px;bottom:43px;font-size:14px}
+
+/* Illustrated romantic song artwork (not commercial album covers) */
+.music-art{height:190px;min-height:190px;position:relative;display:block;padding:0;overflow:hidden;border-radius:14px;background:#2a1830}
+.music-art .song-illustration{display:block;width:100%;height:100%;object-fit:cover}
+.music-art .music-cover-title{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:10px/1.3 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff0df;text-shadow:0 2px 10px #160b1c;overflow-wrap:anywhere}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><section id="welcome"><div class="sky" id="welcomeSky" aria-hidden="true"></div><div class="welcome-content"><div class="eyebrow">An exclusive collection of us</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>My Little<br><em>Universe</em></h1><div class="ornament" aria-hidden="true">— ✦ —</div><p class="love-line">Among a billion stars,<br>you will always be my favourite.</p><button class="gold" id="enter" disabled>ENTER MY UNIVERSE ♡</button><div id="googleSignin"></div><p id="signinStatus" role="status">Sign in with your approved Google account to enter our universe.</p><p class="muted">♧ &nbsp; PRIVATE SIGN-IN · ENCRYPTED DRIVE STORAGE</p><div class="eyebrow welcome-end">Just you. Just me. Always.</div></div></section><main id="main" hidden><div class="sky" id="innerSky" aria-hidden="true"></div><header><span>✧ My Little Universe</span><span id="accountInfo"></span><button class="plain" id="exit">Sign out</button></header><p class="notice" id="storageNotice">🔒 PRIVATE GOOGLE DRIVE STORAGE: Checking storage connection…</p><section id="home"><div class="hero"><div class="eyebrow">Chapter one · Infinity</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>Memories with <em>YOU</em> ♡</h1><p>Irulil iruntha en vaanathil, oliyaai vantha ore natchathiram nee.</p><div class="ornament" aria-hidden="true">— ♡ —</div><p style="font-size:13px">Every little memory is a star in our sky.</p></div><div class="toolbar"><h2>Our Treasures</h2><button class="gold" id="add">＋ Add a Memory</button><button class="plain" id="connectDrive" hidden>♡ Connect Google Drive</button><button class="plain" id="checkDrive" hidden>♡ Check Drive Status</button></div><div class="grid" id="tiles"></div></section><section id="album" hidden><div class="toolbar"><button class="plain" id="back">← Our Universe</button><button class="gold" id="addAlbum">＋ Add a Memory</button></div><h1 id="albumTitle"></h1><div id="collection" class="grid"></div></section><footer>“If memories were stars, ours would light up the entire universe.”</footer></main><dialog id="modal"><form id="form"><div class="toolbar"><h2 id="modalTitle">Add a memory</h2><button type="button" id="cancel" class="plain">Close</button></div><label id="catLabel">Collection<select id="category"></select></label><label>Memory title<input id="title" required maxlength="120"></label><label>Date<input id="date" type="date" required></label><label>Your message<textarea id="note" maxlength="4000"></textarea></label><label id="fileLabel">Choose a file (max 95 MB)<input type="file" id="file"></label><p class="muted" id="fileHint">Letters and special days can be saved without a file.</p><button class="gold" id="saveBtn" type="submit">Save to Google Drive</button></form></dialog><dialog id="lightbox"><div class="toolbar" style="margin-bottom:12px"><strong id="lbTitle"></strong><button type="button" id="lbClose" class="plain">Close ✕</button></div><div id="lbBody"></div></dialog><script>
 const sky=document.getElementById('welcomeSky');for(let i=0;i<65;i++){const e=document.createElement('span');e.className='sky-star';e.textContent=i%9===0?'✦':'·';e.style.cssText=`left:${(i*37+11)%99}%;top:${(i*19+7)%99}%;font-size:${i%9===0?14:9}px;animation-delay:${-i*.37}s`;sky.append(e)}for(let i=0;i<24;i++){const e=document.createElement('span');e.className='floating-love';e.textContent=i%3===0?'♥':'♡';e.style.cssText=`left:${(i*37+4)%98}%;font-size:${14+(i*7)%27}px;--duration:${12+i%9}s;--delay:${-i*1.37}s;--drift:${i%2?65:-65}px`;sky.append(e)}
 const innerSky=document.getElementById('innerSky');for(const node of sky.children){innerSky.append(node.cloneNode(true))}
@@ -179,23 +184,27 @@ const lazyObserver='IntersectionObserver' in window ? new IntersectionObserver((
 
 function buildMusicArtwork(title){
   const raw=String(title||'Our Melody');
-  let hash=2166136261;for(let i=0;i<raw.length;i++){hash^=raw.charCodeAt(i);hash=Math.imul(hash,16777619);}
-  const palettes=[
-    ['linear-gradient(135deg,#75405f,#25172f 72%)','#e9a9c5','#b96e9b','♡'],
-    ['linear-gradient(135deg,#80516b,#302044 72%)','#f2c6a5','#d28d9d','✿'],
-    ['linear-gradient(135deg,#57446f,#211a3d 72%)','#c9b7f1','#897bd0','☾'],
-    ['linear-gradient(135deg,#784b50,#261a32 72%)','#f0b6a2','#c47b83','✧'],
-    ['linear-gradient(135deg,#4b536f,#211a3d 72%)','#b9d7ed','#7b9fc8','✦'],
-    ['linear-gradient(135deg,#765c45,#2c1c31 72%)','#f2d0a0','#bd956c','❀']
-  ];
-  const p=palettes[(hash>>>0)%palettes.length];
+  const key=raw.toLowerCase();
+  let scene='letter';
+  if(key.includes('unakana')||key.includes('lines'))scene='sunset';
+  else if(key.includes('purinji')||key.includes('understand'))scene='guitar';
+  else if(key.includes('importance')||key.includes('important'))scene='piano';
+  else if(key.includes('message'))scene='letter';
+  else if(key.includes('fav')||key.includes('headphone'))scene='headphones';
+  const scenes={
+    sunset:{bg1:'#8d5268',bg2:'#30203e',glow:'#f6bd9e',symbol:'♡',art:'<circle cx="160" cy="82" r="39" fill="#f6c59e" opacity=".9"/><path d="M0 145 Q70 110 130 145 T320 140 V220 H0Z" fill="#5a3655"/><path d="M0 170 Q90 145 160 170 T320 164 V220 H0Z" fill="#30213d"/><path d="M135 143 Q145 119 159 132 Q172 113 185 143 L181 171 Q160 188 139 171Z" fill="#21172d"/><path d="M180 143 Q190 119 204 132 Q217 113 230 143 L226 171 Q205 188 184 171Z" fill="#21172d"/><path d="M165 140 Q180 124 195 140 Q180 158 165 140Z" fill="#f2b1b8"/>'},
+    guitar:{bg1:'#79516c',bg2:'#30203c',glow:'#f2c29f',symbol:'♫',art:'<path d="M170 57 L184 48 L194 60 L180 70Z" fill="#e8bd9a"/><path d="M180 66 L195 164" stroke="#e8bd9a" stroke-width="8" stroke-linecap="round"/><path d="M181 107 C145 92 130 123 145 145 C157 165 188 154 185 133 C203 154 230 137 222 116 C215 95 190 96 181 107Z" fill="#c78b72" stroke="#f4d1ae" stroke-width="3"/><circle cx="182" cy="128" r="8" fill="#35213a"/><path d="M52 170 Q70 128 92 169 Q112 125 130 170" fill="none" stroke="#e6a7b4" stroke-width="5" stroke-linecap="round"/><path d="M65 159 Q91 145 117 159" fill="none" stroke="#f5c6aa" stroke-width="3"/>'},
+    piano:{bg1:'#76516c',bg2:'#29203e',glow:'#f0b6c5',symbol:'✿',art:'<path d="M48 142 H272 V178 H48Z" rx="5" fill="#201522" stroke="#f1c9ae" stroke-width="3"/><path d="M60 143 V178 M83 143 V178 M106 143 V178 M129 143 V178 M152 143 V178 M175 143 V178 M198 143 V178 M221 143 V178 M244 143 V178" stroke="#f6dfd2" stroke-width="3"/><path d="M72 143 V162 M95 143 V162 M141 143 V162 M164 143 V162 M187 143 V162 M233 143 V162" stroke="#bd8b9c" stroke-width="7"/><path d="M157 68 C125 43 104 77 127 99 L160 128 L194 98 C218 73 189 42 160 68Z" fill="#d88ba3" stroke="#f4c5b6" stroke-width="3"/><path d="M160 128 Q148 149 135 157" fill="none" stroke="#91a17c" stroke-width="4"/><path d="M160 125 Q179 139 194 151" fill="none" stroke="#91a17c" stroke-width="4"/>'},
+    headphones:{bg1:'#66486f',bg2:'#251b3b',glow:'#f2aeca',symbol:'♡',art:'<path d="M90 133 V111 A70 70 0 0 1 230 111 V133" fill="none" stroke="#f1c5d0" stroke-width="15" stroke-linecap="round"/><rect x="78" y="120" width="28" height="63" rx="13" fill="#d98ca8" stroke="#ffe1d5" stroke-width="3"/><rect x="214" y="120" width="28" height="63" rx="13" fill="#d98ca8" stroke="#ffe1d5" stroke-width="3"/><path d="M160 93 C137 70 113 96 132 116 L160 143 L188 116 C207 96 183 70 160 93Z" fill="#f3b5c5" stroke="#ffe3d5" stroke-width="3"/><path d="M50 183 Q75 166 100 183 T150 183 T200 183 T270 183" fill="none" stroke="#dca1bd" stroke-width="3" opacity=".8"/>'},
+    letter:{bg1:'#80546a',bg2:'#30203e',glow:'#f4c6a7',symbol:'♡',art:'<path d="M90 75 H230 V168 H90Z" rx="5" fill="#f0d0b7" stroke="#fff0dc" stroke-width="3"/><path d="M90 80 L160 133 L230 80" fill="none" stroke="#b8798c" stroke-width="4"/><path d="M160 126 C143 107 125 126 142 143 L160 159 L178 143 C195 126 177 107 160 126Z" fill="#c66f8e"/><path d="M62 160 Q70 127 91 150 Q108 125 120 157 M201 157 Q220 127 232 151 Q251 128 260 160" fill="none" stroke="#e4a0b0" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="111" r="10" fill="#d78ca3"/><circle cx="249" cy="103" r="10" fill="#d78ca3"/>'}
+  };
+  const s=scenes[scene];
+  const svg='<svg class="song-illustration" viewBox="0 0 320 220" role="img" aria-label="Romantic '+scene+' illustration" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+s.bg1+'"/><stop offset="1" stop-color="'+s.bg2+'"/></linearGradient><radialGradient id="r"><stop stop-color="'+s.glow+'" stop-opacity=".65"/><stop offset="1" stop-color="'+s.glow+'" stop-opacity="0"/></radialGradient></defs><rect width="320" height="220" fill="url(#g)"/><circle cx="160" cy="105" r="130" fill="url(#r)"/><g opacity=".8" fill="#ffe5c9"><path d="M40 36 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/><path d="M278 42 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/></g><g>'+s.art+'</g><path d="M0 204 Q80 190 160 204 T320 204 V220 H0Z" fill="#160e21" opacity=".35"/></svg>';
   const art=el('div',null,'music-art');
-  art.style.setProperty('--cover-bg',p[0]);art.style.setProperty('--cover-glow',p[1]);
-  art.append(el('div',null,'music-cover-glow'));
-  const orbit=el('div',null,'music-cover-orbit');
-  orbit.append(el('span',p[3],'music-cover-symbol'));
-  art.append(orbit,el('span','✦','music-cover-spark one'),el('span','✧','music-cover-spark two'),el('div',raw,'music-cover-title'));
-  art.setAttribute('role','img');art.setAttribute('aria-label','Artwork for '+raw);
+  const image=el('img',null,'song-illustration');
+  image.alt='Romantic artwork for '+raw;
+  image.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  art.append(image,el('div',raw,'music-cover-title'));
   return art;
 }
 
