@@ -57,6 +57,32 @@
 .music-art{height:190px;min-height:190px;position:relative;display:block;padding:0;overflow:hidden;border-radius:14px;background:#2a1830}
 .music-art .song-illustration{display:block;width:100%;height:100%;object-fit:cover}
 .music-art .music-cover-title{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:10px/1.3 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff0df;text-shadow:0 2px 10px #160b1c;overflow-wrap:anywhere}
+
+/* Royal Romance photography slideshow */
+#collection.photo-slideshow{display:block;max-width:100%;margin:18px auto 34px}
+.photo-stage{position:relative;overflow:hidden;border:1px solid #e8b98d;border-radius:18px;padding:8px;background:linear-gradient(135deg,#f0c69c,#7d3b4d 45%,#321426);box-shadow:0 14px 50px #09050b99,0 0 28px #e99ab533}
+.photo-stage-inner{position:relative;min-height:clamp(240px,54vw,590px);height:clamp(240px,54vw,590px);display:grid;place-items:center;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at center,#643348,#160d18)}
+.photo-stage-inner img{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0;transition:opacity .45s ease}
+.photo-stage-inner img.photo-fade{opacity:.2}
+.photo-count{position:absolute;right:18px;top:18px;padding:9px 15px;border:1px solid #e8b98d66;border-radius:30px;background:#28131dcc;color:#ffe7d6;font:13px Arial;backdrop-filter:blur(8px)}
+.photo-caption{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);padding:10px 16px;border:1px solid #e8b98d66;border-radius:30px;background:#180d16d9;color:#ffe7d6;font-size:14px;backdrop-filter:blur(8px);overflow-wrap:anywhere}
+.photo-caption small{display:inline;color:#e9c0b6;margin:0 0 0 9px}
+.photo-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #f1c9a8aa;border-radius:50%;background:#210f1bbd;color:#ffe8d7;font-size:26px;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.photo-arrow:hover,.photo-control:hover{background:#8b435c;color:#fff}
+.photo-prev{left:16px}.photo-next{right:16px}
+.photo-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:13px 0 16px;color:#f3c7b0}
+.photo-control{min-width:44px;height:42px;border:1px solid #d9a78688;border-radius:24px;background:#2a1423;color:#ffe6d5;padding:0 15px;font:13px Arial}
+.photo-progress{height:3px;flex:1;max-width:240px;background:#754052;border-radius:4px;overflow:hidden}
+.photo-progress span{display:block;height:100%;background:linear-gradient(90deg,#d77d9e,#f4c9a3);transition:width .25s}
+.photo-thumbs{display:flex;gap:12px;overflow-x:auto;padding:4px 3px 14px;scroll-snap-type:x mandatory}
+.photo-thumb{position:relative;flex:0 0 clamp(88px,12vw,145px);height:88px;padding:3px;border:1px solid #c9947c88;border-radius:12px;background:#281522;overflow:hidden;scroll-snap-align:center}
+.photo-thumb img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:8px}
+.photo-thumb.active{border:2px solid #ffb9d0;box-shadow:0 0 18px #f17fa8aa}
+.photo-thumb.active:after{content:'♡';position:absolute;right:7px;top:3px;color:#fff;background:#a33c60;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.photo-empty{padding:26px;text-align:center;border:1px solid #d5a18455;border-radius:16px;background:#291624cf;color:#e8c5b9}
+@media(max-width:600px){.photo-stage{padding:5px;border-radius:13px}.photo-stage-inner{height:58vw;min-height:230px;max-height:420px}.photo-arrow{width:38px;height:38px;font-size:21px}.photo-prev{left:9px}.photo-next{right:9px}.photo-count{right:10px;top:10px;padding:7px 10px;font-size:11px}.photo-caption{left:9px;bottom:9px;padding:8px 11px;font-size:12px}.photo-thumb{flex-basis:92px;height:72px}.photo-controls{gap:8px}.photo-progress{max-width:90px}}
+@media(prefers-reduced-motion:reduce){.photo-stage-inner img{transition:none}}
+
 </style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><section id="welcome"><div class="sky" id="welcomeSky" aria-hidden="true"></div><div class="welcome-content"><div class="eyebrow">An exclusive collection of us</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>My Little<br><em>Universe</em></h1><div class="ornament" aria-hidden="true">— ✦ —</div><p class="love-line">Among a billion stars,<br>you will always be my favourite.</p><button class="gold" id="enter" disabled>ENTER MY UNIVERSE ♡</button><div id="googleSignin"></div><p id="signinStatus" role="status">Sign in with your approved Google account to enter our universe.</p><p class="muted">♧ &nbsp; PRIVATE SIGN-IN · ENCRYPTED DRIVE STORAGE</p><div class="eyebrow welcome-end">Just you. Just me. Always.</div></div></section><main id="main" hidden><div class="sky" id="innerSky" aria-hidden="true"></div><header><span>✧ My Little Universe</span><span id="accountInfo"></span><button class="plain" id="exit">Sign out</button></header><p class="notice" id="storageNotice">🔒 PRIVATE GOOGLE DRIVE STORAGE: Checking storage connection…</p><section id="home"><div class="hero"><div class="eyebrow">Chapter one · Infinity</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>Memories with <em>YOU</em> ♡</h1><p>Irulil iruntha en vaanathil, oliyaai vantha ore natchathiram nee.</p><div class="ornament" aria-hidden="true">— ♡ —</div><p style="font-size:13px">Every little memory is a star in our sky.</p></div><div class="toolbar"><h2>Our Treasures</h2><button class="gold" id="add">＋ Add a Memory</button><button class="plain" id="connectDrive" hidden>♡ Connect Google Drive</button><button class="plain" id="checkDrive" hidden>♡ Check Drive Status</button></div><div class="grid" id="tiles"></div></section><section id="album" hidden><div class="toolbar"><button class="plain" id="back">← Our Universe</button><button class="gold" id="addAlbum">＋ Add a Memory</button></div><h1 id="albumTitle"></h1><div id="collection" class="grid"></div></section><footer>“If memories were stars, ours would light up the entire universe.”</footer></main><dialog id="modal"><form id="form"><div class="toolbar"><h2 id="modalTitle">Add a memory</h2><button type="button" id="cancel" class="plain">Close</button></div><label id="catLabel">Collection<select id="category"></select></label><label>Memory title<input id="title" required maxlength="120"></label><label>Date<input id="date" type="date" required></label><label>Your message<textarea id="note" maxlength="4000"></textarea></label><label id="fileLabel">Choose a file (max 95 MB)<input type="file" id="file"></label><p class="muted" id="fileHint">Letters and special days can be saved without a file.</p><button class="gold" id="saveBtn" type="submit">Save to Google Drive</button></form></dialog><dialog id="lightbox"><div class="toolbar" style="margin-bottom:12px"><strong id="lbTitle"></strong><button type="button" id="lbClose" class="plain">Close ✕</button></div><div id="lbBody"></div></dialog><script>
 const sky=document.getElementById('welcomeSky');for(let i=0;i<65;i++){const e=document.createElement('span');e.className='sky-star';e.textContent=i%9===0?'✦':'·';e.style.cssText=`left:${(i*37+11)%99}%;top:${(i*19+7)%99}%;font-size:${i%9===0?14:9}px;animation-delay:${-i*.37}s`;sky.append(e)}for(let i=0;i<24;i++){const e=document.createElement('span');e.className='floating-love';e.textContent=i%3===0?'♥':'♡';e.style.cssText=`left:${(i*37+4)%98}%;font-size:${14+(i*7)%27}px;--duration:${12+i%9}s;--delay:${-i*1.37}s;--drift:${i%2?65:-65}px`;sky.append(e)}
 const innerSky=document.getElementById('innerSky');for(const node of sky.children){innerSky.append(node.cloneNode(true))}
@@ -208,13 +234,99 @@ function buildMusicArtwork(title){
   return art;
 }
 
+let photoSlideshowTimer=null;
+let photoSlides=[];
+let photoIndex=0;
+let photoPlaying=true;
+
+function stopPhotoSlideshow(){
+  if(photoSlideshowTimer){clearInterval(photoSlideshowTimer);photoSlideshowTimer=null;}
+  photoSlides=[];
+  photoIndex=0;
+  photoPlaying=true;
+}
+
+function renderPhotographySlideshow(list,area){
+  stopPhotoSlideshow();
+  area.classList.add('photo-slideshow');
+  const stage=el('section',null,'photo-stage');
+  const inner=el('div',null,'photo-stage-inner');
+  const loading=el('p','♡ Preparing your photographs…','muted');
+  inner.append(loading);
+  const count=el('div','0 / 0','photo-count');
+  const caption=el('div','Our moments','photo-caption');
+  const prev=el('button','‹','photo-arrow photo-prev');prev.type='button';prev.setAttribute('aria-label','Previous photo');
+  const next=el('button','›','photo-arrow photo-next');next.type='button';next.setAttribute('aria-label','Next photo');
+  const controls=el('div',null,'photo-controls');
+  const play=el('button','Ⅱ  Pause','photo-control');play.type='button';
+  const progress=el('div',null,'photo-progress');const progressFill=el('span');progress.append(progressFill);
+  const fullscreen=el('button','⛶  Full screen','photo-control');fullscreen.type='button';
+  controls.append(play,progress,fullscreen);
+  const thumbs=el('div',null,'photo-thumbs');
+  stage.append(inner,count,caption,prev,next);
+  area.append(stage,controls,thumbs);
+
+  const show=(index)=>{
+    if(!photoSlides.length)return;
+    photoIndex=(index+photoSlides.length)%photoSlides.length;
+    const item=photoSlides[photoIndex];
+    const image=el('img');image.src=item.url;image.alt=item.memory.title||'Our photograph';
+    inner.replaceChildren(image);
+    count.textContent=(photoIndex+1)+' / '+photoSlides.length;
+    caption.replaceChildren(document.createTextNode('♡  '+(item.memory.title||'Our moment')));
+    if(item.memory.date)caption.append(el('small','▦  '+item.memory.date));
+    progressFill.style.width=((photoIndex+1)/photoSlides.length*100)+'%';
+    [...thumbs.children].forEach((node,i)=>node.classList.toggle('active',i===photoIndex));
+    const active=thumbs.children[photoIndex];if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  };
+  const start=()=>{
+    if(photoSlideshowTimer)clearInterval(photoSlideshowTimer);
+    photoPlaying=true;play.textContent='Ⅱ  Pause';
+    if(photoSlides.length>1)photoSlideshowTimer=setInterval(()=>show(photoIndex+1),5000);
+  };
+  const pause=()=>{
+    if(photoSlideshowTimer){clearInterval(photoSlideshowTimer);photoSlideshowTimer=null;}
+    photoPlaying=false;play.textContent='▶  Play';
+  };
+  prev.onclick=()=>show(photoIndex-1);
+  next.onclick=()=>show(photoIndex+1);
+  play.onclick=()=>photoPlaying?pause():start();
+  fullscreen.onclick=()=>{
+    const item=photoSlides[photoIndex];if(!item)return;
+    const big=el('img');big.src=item.url;big.alt=item.memory.title||'Our photograph';
+    openLightbox(item.memory.title||'Our photograph',big);
+  };
+
+  Promise.all(list.filter(m=>m.fileId).map(async memory=>{
+    try{const {url,blob}=await fetchPrivateBlob(memory.fileId);if(detectPreviewKind(memory,blob.type)!=='image')return null;return {memory,url};}
+    catch{return null;}
+  })).then(items=>{
+    photoSlides=items.filter(Boolean);
+    if(!photoSlides.length){inner.replaceChildren(el('p','No photographs could be loaded. Please check your private Drive connection.','muted'));count.textContent='0 / 0';caption.textContent='Your photographs will appear here.';play.disabled=true;return;}
+    photoSlides.forEach((item,i)=>{
+      const button=el('button',null,'photo-thumb');button.type='button';button.setAttribute('aria-label','Show photo '+(i+1));
+      const image=el('img');image.src=item.url;image.alt=item.memory.title||'Photo thumbnail';button.append(image);
+      button.onclick=()=>show(i);thumbs.append(button);
+    });
+    show(0);
+    start();
+  });
+}
+
 function renderAlbum(){
   const area=$('collection');
   area.classList.toggle('music-collection',current==='songs');
+  area.classList.remove('photo-slideshow');
   area.replaceChildren();
   const list=memories
     .filter(m=>current==='timeline'||m.cat===current)
     .sort((a,b)=>b.date.localeCompare(a.date));
+
+  if(current==='photos'){
+    if(!list.length){area.append(el('p','♡ Add your first photograph to begin your slideshow.','photo-empty'));return;}
+    renderPhotographySlideshow(list,area);
+    return;
+  }
 
   if(!list.length){
     area.append(el('p','♡ Every memory has a home here. Add your first memory.','muted'));
