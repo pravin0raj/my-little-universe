@@ -160,6 +160,7 @@ function openAlbum(id){
 }
 
 function home(){
+  if(typeof stopPhotoSlideshow==='function')stopPhotoSlideshow();
   current=null;
   $('home').hidden=false;
   $('album').hidden=true;
