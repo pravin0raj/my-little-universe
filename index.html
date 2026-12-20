@@ -23,6 +23,23 @@
 
 /* Romantic Melodies gallery */
 .music-card{position:relative;overflow:hidden;padding:16px;border:1px solid #d9a7a477;border-radius:16px;background:linear-gradient(145deg,#43243c,#211321 72%);box-shadow:0 12px 32px #0b071044}.music-art{min-height:155px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:14px;background:radial-gradient(circle at 50% 35%,#eaa6b855,transparent 45%),linear-gradient(135deg,#6e3657,#2b1838 65%,#171020);border:1px solid #f0c5aa55}.music-art:before,.music-art:after{content:'✦';position:absolute;color:#ffe2c6;text-shadow:0 0 14px #f4c2a7;font-size:20px}.music-art:before{top:16px;left:20px}.music-art:after{right:22px;bottom:15px;font-size:14px}.music-vinyl{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#241523 0 3px,#3d2940 4px 5px);border:1px solid #d9b3a477;box-shadow:0 0 28px #e8a6bb55}.music-vinyl span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f2c5a2,#bd718f);color:#35182a;font-size:18px}.music-kicker{font:10px Arial;letter-spacing:3px;text-transform:uppercase;color:#e8bca7;margin-bottom:5px}.music-card h3{margin:6px 0 4px;color:#ffe4d4;font-size:21px}.music-card audio{display:block;width:100%;margin-top:13px;accent-color:#d99bb0}.music-wave{height:28px;display:flex;align-items:center;justify-content:center;gap:3px;margin:8px 0 3px}.music-wave i{display:block;width:3px;border-radius:5px;background:linear-gradient(#f1c6a7,#d77ea2);opacity:.85}.music-card .music-date{font:11px Arial;color:#d4aab5}.video-loading{min-height:150px;display:grid;place-items:center;text-align:center;border:1px solid #d5a18455;border-radius:12px;background:radial-gradient(circle at 50% 40%,#a34d6b44,transparent 60%),#211321;padding:18px}.video-loading .video-symbol{font-size:38px;color:#f1c3a5;text-shadow:0 0 20px #e58cab}.video-loading small{color:#dfb6c1}@media(max-width:480px){.music-art{min-height:130px}.music-vinyl{width:88px;height:88px}}
+
+/* Melodies: one clean title and a bespoke player */
+#collection.music-collection{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:start;gap:18px}
+.music-card{min-width:0;padding:15px 16px 17px}
+.music-card .music-art{height:190px;min-height:190px;margin-bottom:15px}
+.music-card .music-heading{font-size:22px;line-height:1.25;overflow-wrap:anywhere;word-break:normal;margin:7px 0 5px}
+.music-card .music-date{margin-bottom:10px}
+.music-player{margin-top:12px;padding:12px;border:1px solid #d9a7a455;border-radius:13px;background:#160d19a8}
+.music-player-top{display:flex;align-items:center;gap:10px}
+.music-play{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:linear-gradient(135deg,#f4d0b4,#d98aa8);color:#32182a;font-size:17px;box-shadow:0 0 18px #e99bb744}
+.music-track{flex:1;min-width:0}
+.music-track input[type=range]{width:100%;height:5px;padding:0;margin:0;accent-color:#e7adbd;cursor:pointer}
+.music-time{display:flex;justify-content:space-between;color:#d9b6c1;font:10px Arial;margin-top:5px}
+.music-player-bottom{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;color:#e8c5b9;font:11px Arial}
+.music-player-bottom input{width:78px;margin:0;padding:0;height:4px;accent-color:#e7adbd}
+.music-player button:focus-visible,.music-player input:focus-visible{outline:2px solid #ffe1c9;outline-offset:3px}
+@media(max-width:600px){#collection.music-collection{grid-template-columns:1fr}.music-card .music-art{height:165px;min-height:165px}}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><section id="welcome"><div class="sky" id="welcomeSky" aria-hidden="true"></div><div class="welcome-content"><div class="eyebrow">An exclusive collection of us</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>My Little<br><em>Universe</em></h1><div class="ornament" aria-hidden="true">— ✦ —</div><p class="love-line">Among a billion stars,<br>you will always be my favourite.</p><button class="gold" id="enter" disabled>ENTER MY UNIVERSE ♡</button><div id="googleSignin"></div><p id="signinStatus" role="status">Sign in with your approved Google account to enter our universe.</p><p class="muted">♧ &nbsp; PRIVATE SIGN-IN · ENCRYPTED DRIVE STORAGE</p><div class="eyebrow welcome-end">Just you. Just me. Always.</div></div></section><main id="main" hidden><div class="sky" id="innerSky" aria-hidden="true"></div><header><span>✧ My Little Universe</span><span id="accountInfo"></span><button class="plain" id="exit">Sign out</button></header><p class="notice" id="storageNotice">🔒 PRIVATE GOOGLE DRIVE STORAGE: Checking storage connection…</p><section id="home"><div class="hero"><div class="eyebrow">Chapter one · Infinity</div><div class="orbit"><div class="heart">♡</div><span class="orbit-star" aria-hidden="true">✦</span></div><h1>Memories with <em>YOU</em> ♡</h1><p>Irulil iruntha en vaanathil, oliyaai vantha ore natchathiram nee.</p><div class="ornament" aria-hidden="true">— ♡ —</div><p style="font-size:13px">Every little memory is a star in our sky.</p></div><div class="toolbar"><h2>Our Treasures</h2><button class="gold" id="add">＋ Add a Memory</button><button class="plain" id="connectDrive" hidden>♡ Connect Google Drive</button><button class="plain" id="checkDrive" hidden>♡ Check Drive Status</button></div><div class="grid" id="tiles"></div></section><section id="album" hidden><div class="toolbar"><button class="plain" id="back">← Our Universe</button><button class="gold" id="addAlbum">＋ Add a Memory</button></div><h1 id="albumTitle"></h1><div id="collection" class="grid"></div></section><footer>“If memories were stars, ours would light up the entire universe.”</footer></main><dialog id="modal"><form id="form"><div class="toolbar"><h2 id="modalTitle">Add a memory</h2><button type="button" id="cancel" class="plain">Close</button></div><label id="catLabel">Collection<select id="category"></select></label><label>Memory title<input id="title" required maxlength="120"></label><label>Date<input id="date" type="date" required></label><label>Your message<textarea id="note" maxlength="4000"></textarea></label><label id="fileLabel">Choose a file (max 95 MB)<input type="file" id="file"></label><p class="muted" id="fileHint">Letters and special days can be saved without a file.</p><button class="gold" id="saveBtn" type="submit">Save to Google Drive</button></form></dialog><dialog id="lightbox"><div class="toolbar" style="margin-bottom:12px"><strong id="lbTitle"></strong><button type="button" id="lbClose" class="plain">Close ✕</button></div><div id="lbBody"></div></dialog><script>
 const sky=document.getElementById('welcomeSky');for(let i=0;i<65;i++){const e=document.createElement('span');e.className='sky-star';e.textContent=i%9===0?'✦':'·';e.style.cssText=`left:${(i*37+11)%99}%;top:${(i*19+7)%99}%;font-size:${i%9===0?14:9}px;animation-delay:${-i*.37}s`;sky.append(e)}for(let i=0;i<24;i++){const e=document.createElement('span');e.className='floating-love';e.textContent=i%3===0?'♥':'♡';e.style.cssText=`left:${(i*37+4)%98}%;font-size:${14+(i*7)%27}px;--duration:${12+i%9}s;--delay:${-i*1.37}s;--drift:${i%2?65:-65}px`;sky.append(e)}
 const innerSky=document.getElementById('innerSky');for(const node of sky.children){innerSky.append(node.cloneNode(true))}
@@ -150,6 +167,7 @@ const lazyObserver='IntersectionObserver' in window ? new IntersectionObserver((
 
 function renderAlbum(){
   const area=$('collection');
+  area.classList.toggle('music-collection',current==='songs');
   area.replaceChildren();
   const list=memories
     .filter(m=>current==='timeline'||m.cat===current)
@@ -203,13 +221,33 @@ function renderAlbum(){
             vinyl.append(el('span','♫'));
             art.append(vinyl);
             const kicker=el('div','A MEMORY IN EVERY NOTE','music-kicker');
-            const musicTitle=el('h3',m.title);
+            const musicTitle=el('h3',m.title,'music-heading');
             const dateLine=el('div',m.date,'music-date');
             const wave=el('div',null,'music-wave');
             for(let i=0;i<31;i++){const bar=document.createElement('i');bar.style.height=(7+((i*13+String(m.title||'').length*7)%19))+'px';wave.append(bar);}
             const aud=el('audio');
-            aud.controls=true;aud.preload='metadata';aud.src=url;
-            holder.append(art,kicker,musicTitle,dateLine,wave,aud);
+            aud.preload='metadata';aud.src=url;
+            aud.style.display='none';
+            const player=el('div',null,'music-player');
+            const top=el('div',null,'music-player-top');
+            const play=el('button','▶','music-play');play.type='button';play.setAttribute('aria-label','Play '+m.title);
+            const track=el('div',null,'music-track');
+            const seek=el('input');seek.type='range';seek.min='0';seek.max='1000';seek.value='0';seek.setAttribute('aria-label','Track position');
+            const times=el('div',null,'music-time');const elapsed=el('span','0:00');const duration=el('span','0:00');times.append(elapsed,duration);
+            track.append(seek,times);top.append(play,track);
+            const bottom=el('div',null,'music-player-bottom');
+            const volIcon=el('span','VOL');const volume=el('input');volume.type='range';volume.min='0';volume.max='1';volume.step='0.05';volume.value='0.8';volume.setAttribute('aria-label','Volume');aud.volume=0.8;
+            bottom.append(volIcon,volume);player.append(top,bottom);
+            const fmt=t=>{if(!Number.isFinite(t))return '0:00';const mm=Math.floor(t/60);const ss=Math.floor(t%60).toString().padStart(2,'0');return mm+':'+ss;};
+            play.onclick=()=>{if(aud.paused){document.querySelectorAll('audio').forEach(other=>{if(other!==aud)other.pause();});aud.play().catch(()=>{});}else aud.pause();};
+            aud.addEventListener('play',()=>{play.textContent='Ⅱ';play.setAttribute('aria-label','Pause '+m.title);});
+            aud.addEventListener('pause',()=>{play.textContent='▶';play.setAttribute('aria-label','Play '+m.title);});
+            aud.addEventListener('ended',()=>{play.textContent='▶';seek.value='0';elapsed.textContent='0:00';});
+            aud.addEventListener('loadedmetadata',()=>{duration.textContent=fmt(aud.duration);});
+            aud.addEventListener('timeupdate',()=>{elapsed.textContent=fmt(aud.currentTime);if(Number.isFinite(aud.duration)&&aud.duration>0)seek.value=String(Math.round(aud.currentTime/aud.duration*1000));});
+            seek.oninput=()=>{if(Number.isFinite(aud.duration)&&aud.duration>0)aud.currentTime=(Number(seek.value)/1000)*aud.duration;};
+            volume.oninput=()=>{aud.volume=Number(volume.value);};
+            holder.append(art,kicker,musicTitle,dateLine,wave,player,aud);
           }else if(kind==='html'){
             const htmlText=await blob.text();
             const frame=el('iframe',null,'doc-preview');
@@ -257,7 +295,11 @@ function renderAlbum(){
       }
     }
 
-    card.append(el('h3',m.title),el('small',m.date),el('p',m.note));
+    if(m.cat==='songs'||m.cat==='voice'){
+      if(m.note)card.append(el('p',m.note));
+    }else{
+      card.append(el('h3',m.title),el('small',m.date),el('p',m.note));
+    }
 
     const isAdmin=signedInProfile&&signedInProfile.role==='admin';
 
