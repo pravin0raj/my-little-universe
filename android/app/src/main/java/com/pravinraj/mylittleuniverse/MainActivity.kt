@@ -173,6 +173,10 @@ class MainActivity : ComponentActivity() {
         fun saveMemory() {
             val t = token ?: return
             scope.launch {
+                if (editing == null && category in listOf("photos", "songs", "voice", "videos", "files") && pickedFile == null) {
+                    status = "Please choose a file for this collection."
+                    return@launch
+                }
                 busy = true
                 try {
                     withContext(Dispatchers.IO) {
