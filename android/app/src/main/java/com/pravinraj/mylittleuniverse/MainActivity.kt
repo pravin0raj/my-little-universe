@@ -49,7 +49,7 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 private const val API = "https://my-little-universe-api.pravin15raj.workers.dev"
-private const val WEB_CLIENT_ID = "370203148021-94s91vqebufugn3tvioffls85v4f2es6.apps.googleusercontent.com"
+private const val WEB_CLIENT_ID = "1027685675822-hfdiqpcqkop2h7vnhujjaaic1spklqv2.apps.googleusercontent.com"
 private val Ink = Color(0xFF190D17)
 private val Plum = Color(0xFF301322)
 private val Rose = Color(0xFFD99BB0)
