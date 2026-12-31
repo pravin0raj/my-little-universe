@@ -471,10 +471,7 @@ class MainActivity : ComponentActivity() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick=onOpen) { Text("View details", color = Gold) }
                     Spacer(Modifier.weight(1f))
-                    if (admin) {
-                        TextButton(onClick=onEdit) { Text("Edit", color = Color(0xFFE0B5BD)) }
-                        TextButton(onClick=onDelete) { Text("Remove", color = Color(0xFFE6A0A9)) }
-                    }
+                    Text("Read-only memory", color = Color(0xFFD4AAB5), fontSize = 10.sp)
                 }
             }
         }
