@@ -31,7 +31,9 @@ import androidx.compose.ui.unit.sp
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -146,7 +148,17 @@ class MainActivity : ComponentActivity() {
                         .setAutoSelectEnabled(false)
                         .build()
                     val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
-                    val response = manager.getCredential(this@MainActivity, request)
+                    // If no previously available credential is returned, explicitly launch
+                    // Google's sign-in flow so the user can choose an account.
+                    val response = try {
+                        manager.getCredential(this@MainActivity, request)
+                    } catch (e: NoCredentialException) {
+                        val signInOption = GetSignInWithGoogleOption.Builder(WEB_CLIENT_ID).build()
+                        val fallbackRequest = GetCredentialRequest.Builder()
+                            .addCredentialOption(signInOption)
+                            .build()
+                        manager.getCredential(this@MainActivity, fallbackRequest)
+                    }
                     val credential = response.credential
                     if (credential !is CustomCredential ||
                         credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
