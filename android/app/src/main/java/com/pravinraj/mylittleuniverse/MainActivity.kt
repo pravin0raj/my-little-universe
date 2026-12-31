@@ -1,6 +1,9 @@
 package com.pravinraj.mylittleuniverse
 
 import android.content.ContentResolver
+import android.content.Intent
+import androidx.core.content.FileProvider
+import java.io.File
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
@@ -352,7 +355,34 @@ class MainActivity : ComponentActivity() {
                     text = { Column {
                         Text(item.date, color = Gold, fontSize = 12.sp)
                         if (item.note.isNotBlank()) Text(item.note, modifier = Modifier.padding(top=8.dp))
-                        if (item.fileId != null) Text("Private media file: ${item.filename ?: "attachment"}", color = Color(0xFFE0B5BD), modifier = Modifier.padding(top=12.dp))
+                        if (item.fileId != null) {
+                            Text("Private media file: ${item.filename ?: "attachment"}", color = Color(0xFFE0B5BD), modifier = Modifier.padding(top=12.dp))
+                            Spacer(Modifier.height(10.dp))
+                            Button(onClick = {
+                                val t = token ?: return@Button
+                                scope.launch {
+                                    busy = true
+                                    try {
+                                        val local = withContext(Dispatchers.IO) {
+                                            val req = Request.Builder().url(API + "/api/file/" + Uri.encode(item.fileId))
+                                                .header("Authorization", "Bearer " + t).get().build()
+                                            http.newCall(req).execute().use { response ->
+                                                if (!response.isSuccessful) throw IOException("Could not download this private file.")
+                                                val safe = (item.filename ?: ("memory-" + item.id)).replace(Regex("[^A-Za-z0-9._-]"), "_")
+                                                val out = File(cacheDir, "memory_" + item.id + "_" + safe)
+                                                response.body?.byteStream()?.use { input -> out.outputStream().use { input.copyTo(it) } }
+                                                    ?: throw IOException("Empty file response.")
+                                                out
+                                            }
+                                        }
+                                        val contentUri = FileProvider.getUriForFile(this@MainActivity, packageName + ".files", local)
+                                        val mime = item.mimeType?.takeIf { it.contains("/") } ?: "*/*"
+                                        startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(contentUri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                                    } catch (e: Exception) { status = e.message ?: "Could not open attachment." }
+                                    finally { busy = false }
+                                }
+                            }, enabled = !busy) { Text(if (busy) "Loading attachment…" else "Open attachment") }
+                        }
                     } },
                     confirmButton = { TextButton(onClick = { activeMemory = null }) { Text("Close", color = Gold) } }
                 )
