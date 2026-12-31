@@ -273,6 +273,37 @@ class MainActivity : ComponentActivity() {
                             Text("Memories with YOU ♡", color = Cream, fontSize = 31.sp, fontWeight = FontWeight.Medium)
                             Text("A little place for everything we treasure.", color = Color(0xFFE0B5BD), fontSize = 14.sp)
                             Spacer(Modifier.height(18.dp))
+                            if (role == "admin") {
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                    OutlinedButton(onClick = {
+                                        val t = token ?: return@OutlinedButton
+                                        scope.launch {
+                                            busy = true
+                                            try {
+                                                val result = apiGet("/oauth/start", t)
+                                                val auth = result.optString("authorization_url")
+                                                if (!auth.startsWith("https://accounts.google.com/")) throw IOException("Unexpected Google authorization URL.")
+                                                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(auth)))
+                                                status = "Finish Drive authorization in the browser, then return here."
+                                            } catch (e: Exception) { status = e.message ?: "Could not connect Drive." }
+                                            finally { busy = false }
+                                        }
+                                    }, modifier = Modifier.weight(1f)) { Text("Connect Drive") }
+                                    OutlinedButton(onClick = {
+                                        val t = token ?: return@OutlinedButton
+                                        scope.launch {
+                                            busy = true
+                                            try {
+                                                val result = apiGet("/api/drive/status", t)
+                                                status = if (result.optBoolean("folder_access")) "Google Drive connected." else "Google Drive is not connected yet."
+                                                if (result.optBoolean("folder_access")) loadMemories()
+                                            } catch (e: Exception) { status = e.message ?: "Could not check Drive." }
+                                            finally { busy = false }
+                                        }
+                                    }, modifier = Modifier.weight(1f)) { Text("Check Drive") }
+                                }
+                                Spacer(Modifier.height(10.dp))
+                            }
                             Surface(color = Color(0xFF2A1826).copy(alpha=.8f), shape = RoundedCornerShape(12.dp)) {
                                 Row(Modifier.fillMaxWidth().padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
