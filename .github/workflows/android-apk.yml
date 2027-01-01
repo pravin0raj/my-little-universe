@@ -16,8 +16,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out updated Android app source
         uses: actions/checkout@v4
+        with:
+          repository: pravin0raj/my-little-universe-app
+          ref: android-apk-wrapper
 
       - name: Set up Java
         uses: actions/setup-java@v4
