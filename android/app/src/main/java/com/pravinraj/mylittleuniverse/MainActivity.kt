@@ -5,6 +5,8 @@ import android.content.Intent
 import androidx.core.content.FileProvider
 import java.io.File
 import android.net.Uri
+import android.graphics.BitmapFactory
+import android.widget.VideoView
 import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
@@ -23,6 +25,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -357,7 +363,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             } else LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom=22.dp)) {
                                 items(list, key = { it.id }) { item ->
-                                    MemoryCard(item, role == "admin", onEdit = {
+                                    MemoryCard(item, role == "admin", token ?: "", onEdit = {
                                         editing = item; title = item.title; date = item.date; note = item.note
                                         category = item.cat; pickedFile = null; pickedName = ""; editorOpen = true
                                     }, onDelete = { deleteMemory(item) }, onOpen = { activeMemory = item })
@@ -438,6 +444,41 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
+    private fun MediaPreview(item: MemoryItem, bearer: String) {
+        var localFile by remember(item.fileId) { mutableStateOf<File?>(null) }
+        var failed by remember(item.fileId) { mutableStateOf(false) }
+        LaunchedEffect(item.fileId, bearer) {
+            val id = item.fileId ?: return@LaunchedEffect
+            try {
+                localFile = withContext(Dispatchers.IO) {
+                    val request = Request.Builder().url("$API/api/file/" + Uri.encode(id)).header("Authorization", "Bearer " + bearer).get().build()
+                    http.newCall(request).execute().use { response ->
+                        if (!response.isSuccessful) throw IOException("Preview unavailable")
+                        val out = File(cacheDir, "preview_" + id)
+                        response.body?.byteStream()?.use { input -> out.outputStream().use { input.copyTo(it) } } ?: throw IOException("Empty preview")
+                        out
+                    }
+                }
+            } catch (_: Exception) { failed = true }
+        }
+        val mime = item.mimeType.orEmpty().lowercase()
+        val name = item.filename.orEmpty().lowercase()
+        val isImage = mime.startsWith("image/") || name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".webp") || name.endsWith(".gif")
+        val isVideo = mime.startsWith("video/") || name.endsWith(".mp4") || name.endsWith(".webm") || name.endsWith(".mov") || name.endsWith(".mkv")
+        Box(Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 110.dp, max = 300.dp).background(Color(0xFF211321), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+            val file = localFile
+            when {
+                file != null && isImage -> {
+                    val bitmap = remember(file.absolutePath) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
+                    if (bitmap != null) Image(bitmap, contentDescription = item.title, modifier = Modifier.fillMaxWidth().heightIn(max = 280.dp), contentScale = ContentScale.Fit) else Text("Image preview unavailable", color = Gold)
+                }
+                file != null && isVideo -> AndroidView(factory = { context -> VideoView(context).apply { setVideoPath(file.absolutePath) } }, modifier = Modifier.fillMaxWidth().height(220.dp))
+                failed -> Text("Preview unavailable", color = Gold)
+                else -> Text(if (isVideo) "Loading video preview…" else "Loading image preview…", color = Color(0xFFE0B5BD))
+            }
+        }
+    }
+    @Composable
     private fun CollectionCard(c: CollectionInfo, count: Int, onClick: () -> Unit) {
         Surface(
             color = Color(0xFF63354D).copy(alpha=.72f),
@@ -461,13 +502,13 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun MemoryCard(item: MemoryItem, admin: Boolean, onEdit: () -> Unit, onDelete: () -> Unit, onOpen: () -> Unit) {
+    private fun MemoryCard(item: MemoryItem, admin: Boolean, bearer: String, onEdit: () -> Unit, onDelete: () -> Unit, onOpen: () -> Unit) {
         Surface(color = Color(0xFF63354D).copy(alpha=.62f), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 Text(item.date, color = Gold, fontSize = 10.sp, letterSpacing = 1.sp)
                 Text(item.title, color = Cream, fontSize = 19.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top=5.dp))
                 if (item.note.isNotBlank()) Text(item.note, color = Color(0xFFE0B5BD), fontSize = 13.sp, maxLines=3, overflow=TextOverflow.Ellipsis, modifier = Modifier.padding(top=5.dp))
-                if (item.fileId != null) Text("♡  ${item.filename ?: "Attached memory"}", color = Gold, fontSize = 11.sp, modifier = Modifier.padding(top=8.dp))
+                if (item.fileId != null) { MediaPreview(item, bearer); Text("♡  ${item.filename ?: "Attached memory"}", color = Gold, fontSize = 11.sp, modifier = Modifier.padding(top=8.dp)) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick=onOpen) { Text("View details", color = Gold) }
                     Spacer(Modifier.weight(1f))
