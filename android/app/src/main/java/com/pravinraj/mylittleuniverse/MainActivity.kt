@@ -7,9 +7,11 @@ import java.io.File
 import android.net.Uri
 import android.graphics.BitmapFactory
 import android.widget.VideoView
+import android.widget.MediaController
 import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -112,6 +114,14 @@ class MainActivity : ComponentActivity() {
         var pickedFile by remember { mutableStateOf<Uri?>(null) }
         var pickedName by remember { mutableStateOf("") }
         var activeMemory by remember { mutableStateOf<MemoryItem?>(null) }
+
+        BackHandler(enabled = editorOpen || activeMemory != null || screen != "home") {
+            when {
+                editorOpen -> editorOpen = false
+                activeMemory != null -> activeMemory = null
+                screen != "home" -> { screen = "home"; selected = null }
+            }
+        }
 
         suspend fun loadMemories() {
             val t = token ?: return
@@ -472,7 +482,18 @@ class MainActivity : ComponentActivity() {
                     val bitmap = remember(file.absolutePath) { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }
                     if (bitmap != null) Image(bitmap, contentDescription = item.title, modifier = Modifier.fillMaxWidth().heightIn(max = 280.dp), contentScale = ContentScale.Fit) else Text("Image preview unavailable", color = Gold)
                 }
-                file != null && isVideo -> AndroidView(factory = { context -> VideoView(context).apply { setVideoPath(file.absolutePath) } }, modifier = Modifier.fillMaxWidth().height(220.dp))
+                file != null && isVideo -> AndroidView(factory = { context ->
+                    VideoView(context).apply {
+                        val controller = MediaController(context)
+                        controller.setAnchorView(this)
+                        setMediaController(controller)
+                        setVideoPath(file.absolutePath)
+                        setOnPreparedListener { player ->
+                            player.isLooping = false
+                            controller.show(5000)
+                        }
+                    }
+                }, modifier = Modifier.fillMaxWidth().height(230.dp))
                 failed -> Text("Preview unavailable", color = Gold)
                 else -> Text(if (isVideo) "Loading video preview…" else "Loading image preview…", color = Color(0xFFE0B5BD))
             }
