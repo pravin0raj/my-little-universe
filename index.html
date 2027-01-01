@@ -598,19 +598,26 @@ $('exit').onclick=()=>{
   $('welcome').hidden=false;
   document.querySelectorAll('audio,video').forEach(m=>m.pause());
 };
+function keepSignedInHistory(){
+  // Maintain a protected in-page history entry so Android Back cannot leave
+  // the signed-in website while the user is navigating its collections.
+  history.pushState({universeView:current?'album':'home',category:current||null},'',location.href);
+}
+
 $('back').onclick=()=>{
-  if(current)history.back();
-  else home();
+  if(current){
+    home();
+    keepSignedInHistory();
+  }
 };
 
 window.addEventListener('popstate',()=>{
   if(!signedInProfile)return;
   if(current){
     home();
-    return;
   }
-  // Keep the signed-in website open when Android's Back button is pressed at home.
-  history.pushState({universeView:'home'},'',location.href);
+  // Re-arm the protected entry after every Android/browser Back action.
+  keepSignedInHistory();
 });
 $('add').onclick=$('addAlbum').onclick=add;
 $('cancel').onclick=()=>{editingMemory=null;$('modal').close();};
