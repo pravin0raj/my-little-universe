@@ -162,6 +162,7 @@ function openAlbum(id){
   $('album').hidden=false;
   $('albumTitle').textContent=cats.find(c=>c[0]===id)[2];
   renderAlbum();
+  history.pushState({universeView:'album',category:id},'',location.href);
 }
 
 function home(){
@@ -579,6 +580,8 @@ $('enter').onclick=async()=>{
   $('welcome').hidden=true;
   $('main').hidden=false;
   home();
+  history.replaceState({universeView:'home'},'',location.href);
+  history.pushState({universeView:'home'},'',location.href);
   await loadAllMemories();
 };
 $('exit').onclick=()=>{
@@ -595,7 +598,20 @@ $('exit').onclick=()=>{
   $('welcome').hidden=false;
   document.querySelectorAll('audio,video').forEach(m=>m.pause());
 };
-$('back').onclick=home;
+$('back').onclick=()=>{
+  if(current)history.back();
+  else home();
+};
+
+window.addEventListener('popstate',()=>{
+  if(!signedInProfile)return;
+  if(current){
+    home();
+    return;
+  }
+  // Keep the signed-in website open when Android's Back button is pressed at home.
+  history.pushState({universeView:'home'},'',location.href);
+});
 $('add').onclick=$('addAlbum').onclick=add;
 $('cancel').onclick=()=>{editingMemory=null;$('modal').close();};
 
